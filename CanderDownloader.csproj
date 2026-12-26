@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>com.canderlabs.core</RootNamespace>
+    <AssemblyName>CanderDownloader</AssemblyName>
+    <Company>Cander Labs</Company>
+    <Product>Cander Downloader</Product>
+    <Version>2.0.0</Version>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <DefaultItemExcludes>$(DefaultItemExcludes);FinalPaket/**;Installer/**;publish/**;scratch/**;tests/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Page Remove="Mark.xaml" />
+    <Resource Include="mark.png;app.ico" />
+    <None Update="app.ico;yt-dlp.exe;ffmpeg.exe;chrome-extension\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <None Remove="chrome-extension\sniffer.js" />
+  </ItemGroup>
+  <!-- Public installer builds contain only compiled application files. -->
+  <PropertyGroup Condition="'$(CanderShare)' == 'true'">
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableSingleFileAnalyzer>false</EnableSingleFileAnalyzer>
+    <DebugSymbols>false</DebugSymbols>
+    <DebugType>none</DebugType>
+    <PublishTrimmed>false</PublishTrimmed>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(CanderShare)' == 'true'">
+    <None Update="chrome-extension\**\*;app.ico" CopyToPublishDirectory="Never" CopyToOutputDirectory="Never" />
+    <None Update="ffmpeg.exe;yt-dlp.exe" CopyToPublishDirectory="Always" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+</Project>
